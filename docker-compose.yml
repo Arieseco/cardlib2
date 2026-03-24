@@ -1,0 +1,43 @@
+version: "3.9"
+services:
+  frontend:
+    build: ./frontend
+    container_name: sts-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:3000/api
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    container_name: sts-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DATABASE_URL=postgres://postgres:postgres@db:5432/stsdb
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16
+    container_name: sts-db
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=stsdb
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - stsdb-data:/var/lib/postgresql/data
+
+volumes:
+  stsdb-data:

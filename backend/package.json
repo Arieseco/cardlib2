@@ -1,0 +1,31 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "test": "vitest run --exclude src/integration/**/*.test.js",
+    "test:api": "vitest run --exclude src/integration/**/*.test.js",
+    "test:integration:docker": "DATABASE_URL_TEST=postgres://postgres:postgres@db:5432/stsdb_test npx vitest run src/integration --maxWorkers 1",
+    "test:integration": "powershell -ExecutionPolicy Bypass -Command \"$env:DATABASE_URL_TEST='postgres://postgres:postgres@localhost:5432/stsdb_test'; npx vitest run src/integration --maxWorkers 1\"",
+    "test:coverage": "vitest run --coverage --exclude src/integration/**/*.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "pg": "^8.20.0"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.1",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.2.2",
+    "vitest": "^4.1.1"
+  }
+}

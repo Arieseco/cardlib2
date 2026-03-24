@@ -1,0 +1,11 @@
+{
+  "name": "stscardlib",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "verify:crud": "powershell -ExecutionPolicy Bypass -File \"scripts/manual-crud-check.ps1\"",
+    "verify:crud:up": "docker compose up -d && npm run verify:crud",
+    "verify:crud:down": "docker compose down",
+    "test:backend:integration": "docker compose up -d db backend && docker compose exec -T backend sh -lc \"npm run test:integration:docker\""
+  }
+}
